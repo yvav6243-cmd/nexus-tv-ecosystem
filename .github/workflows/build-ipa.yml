@@ -1,0 +1,61 @@
+name: Build NEXUS TV Installer IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Ensure XcodeGen Installed
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+          xcodebuild -version
+
+      - name: Generate Xcode Project & Compile iOS arm64 App
+        working-directory: nexus-tv-installer
+        run: |
+          xcodegen generate
+          xcodebuild clean build \
+            -project NEXUSTVInstaller.xcodeproj \
+            -scheme NEXUSTVInstaller \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Ad-Hoc Sign & Package Sideloadable IPA
+        working-directory: nexus-tv-installer
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/NEXUSTVInstaller.app"
+          test -d "$APP_PATH"
+          mkdir -p build/ipa_stage/Payload
+          cp -R "$APP_PATH" build/ipa_stage/Payload/NEXUSTVInstaller.app
+          codesign --force --deep --sign - build/ipa_stage/Payload/NEXUSTVInstaller.app
+          cd build/ipa_stage
+          ditto -c -k --sequesterRsrc --keepParent Payload ../NEXUSTVInstaller.ipa
+          ls -lh ../NEXUSTVInstaller.ipa
+          shasum -a 256 ../NEXUSTVInstaller.ipa
+
+      - name: Upload NEXUSTVInstaller.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXUSTVInstaller-IPA
+          path: nexus-tv-installer/build/NEXUSTVInstaller.ipa
+          if-no-files-found: error

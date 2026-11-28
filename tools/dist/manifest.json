@@ -1,0 +1,14 @@
+{
+  "widgetId": "NexusTV",
+  "name": "NEXUS TV",
+  "version": "1.0.0",
+  "targetPlatform": "Samsung-Orsay",
+  "targetModel": "UE40ES7507U",
+  "compatibleFirmwareBranch": "T-ECPDEUC",
+  "packageFileName": "NexusTV_1.0.0_Europe.zip",
+  "sizeBytes": 94370,
+  "sha256": "72f999a0f225448b6c0932f85e147818a93aaf5c33254d50570d1c36ce1976cd",
+  "crc32": "98f35e3e",
+  "buildDate": "2026-11-28",
+  "requiresPort80SmartHubSync": true
+}

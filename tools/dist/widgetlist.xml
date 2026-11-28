@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rsp stat="ok">
+    <list>
+        <widget id="NexusTV">
+            <title>NEXUS TV</title>
+            <compression size="94370" type="zip"/>
+            <description>Lightweight Smart TV Environment for Samsung UE40ES7507U (Orsay)</description>
+            <download>http://192.168.1.100/NexusTV_1.0.0_Europe.zip</download>
+        </widget>
+    </list>
+</rsp>

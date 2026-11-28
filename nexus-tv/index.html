@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>NEXUS TV — Samsung UE40ES7507U (Orsay)</title>
+    <link rel="stylesheet" type="text/css" href="css/base.css" />
+    <link rel="stylesheet" type="text/css" href="css/themes.css" />
+    <link rel="stylesheet" type="text/css" href="css/components.css" />
+    <script type="text/javascript">
+        /* Load Samsung Orsay $MANAGER_WIDGET Common API scripts ONLY inside Orsay Maple runtime */
+        (function () {
+            var ua = (window.navigator && window.navigator.userAgent) ? window.navigator.userAgent : '';
+            if (ua.indexOf('Maple') !== -1 || ua.indexOf('SmartTV') !== -1 || window.curWidget) {
+                document.write('<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"><\/script>');
+                document.write('<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"><\/script>');
+                document.write('<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"><\/script>');
+            }
+        })();
+    </script>
+</head>
+<body class="nexus-body theme-dark accent-cyan scale-normal font-normal card-normal perf-standard">
+
+    <!-- Native Samsung Orsay SDK 3.5 SEF Hardware Plugins -->
+    <div class="orsay-plugins-hidden" aria-hidden="true">
+        <object id="pluginObjectSEF" border="0" classid="clsid:SAMSUNG-INFOLINK-SEF"></object>
+        <object id="pluginObjectPlayer" border="0" classid="clsid:SAMSUNG-INFOLINK-PLAYER"></object>
+        <object id="pluginObjectAudio" border="0" classid="clsid:SAMSUNG-INFOLINK-AUDIO"></object>
+        <object id="pluginObjectTVMW" border="0" classid="clsid:SAMSUNG-INFOLINK-TVMW"></object>
+        <object id="pluginObjectWindow" border="0" classid="clsid:SAMSUNG-INFOLINK-WINDOW"></object>
+        <object id="pluginObjectNNavi" border="0" classid="clsid:SAMSUNG-INFOLINK-NNAVI"></object>
+        <object id="pluginObjectNetwork" border="0" classid="clsid:SAMSUNG-INFOLINK-NETWORK"></object>
+        <object id="pluginObjectTV" border="0" classid="clsid:SAMSUNG-INFOLINK-TV"></object>
+    </div>
+
+    <!-- Single-Instance HTML5 Video Fallback Surface (Simulator / SDK) -->
+    <video id="nexus-html5-video" preload="none" playsinline></video>
+
+    <!-- Fullscreen Media Player OSD -->
+    <div id="nexus-player-overlay"></div>
+
+    <!-- Main NEXUS TV Operating Shell -->
+    <div id="nexus-shell">
+        <header id="nexus-topbar">
+            <div class="topbar-left">
+                <div class="brand-logo"><span class="brand-mark">N</span>NEXUS TV</div>
+                <span id="nexus-env-badge" class="top-pill">ORSAY</span>
+            </div>
+            <div class="topbar-right">
+                <span id="nexus-net-badge" class="top-pill net-online">● Сеть</span>
+                <span id="nexus-clock-date" class="clock-date">--</span>
+                <span id="nexus-clock-time" class="clock-time">--:--</span>
+            </div>
+        </header>
+
+        <main id="nexus-stage"></main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="nexus-toast" class="nexus-toast"></div>
+
+    <!-- Virtual Orsay Remote Testing Bar (Automatically hidden on physical UE40ES7507U hardware) -->
+    <div id="nexus-sim-remote">
+        <button class="sim-btn" data-focusable="true" data-action="sim:toggle-bar">Пульт Orsay (Тест)</button>
+        <span class="sim-keys-list">
+            <button class="sim-btn sim-red" onclick="Nexus.RemoteController.dispatchSymbolicKey('RED', 108)">RED</button>
+            <button class="sim-btn sim-green" onclick="Nexus.RemoteController.dispatchSymbolicKey('GREEN', 20)">GREEN</button>
+            <button class="sim-btn sim-yellow" onclick="Nexus.RemoteController.dispatchSymbolicKey('YELLOW', 21)">YELLOW</button>
+            <button class="sim-btn sim-blue" onclick="Nexus.RemoteController.dispatchSymbolicKey('BLUE', 22)">BLUE</button>
+            <button class="sim-btn" onclick="Nexus.RemoteController.dispatchSymbolicKey('CH_UP', 68)">CH+</button>
+            <button class="sim-btn" onclick="Nexus.RemoteController.dispatchSymbolicKey('CH_DOWN', 65)">CH-</button>
+            <button class="sim-btn" onclick="Nexus.RemoteController.dispatchSymbolicKey('PRECH', 259)">PRE-CH</button>
+            <button class="sim-btn" onclick="Nexus.RemoteController.dispatchSymbolicKey('GUIDE', 651)">GUIDE</button>
+            <button class="sim-btn" onclick="Nexus.RemoteController.dispatchSymbolicKey('INFO', 31)">INFO</button>
+            <button class="sim-btn" onclick="Nexus.RemoteController.dispatchSymbolicKey('RETURN', 88)">RETURN</button>
+        </span>
+    </div>
+
+    <!-- Modular Vanilla ES5 Scripts -->
+    <script type="text/javascript" src="js/core/namespace.js"></script>
+    <script type="text/javascript" src="js/core/orsay-bridge.js"></script>
+    <script type="text/javascript" src="js/core/storage.js"></script>
+    <script type="text/javascript" src="js/core/performance.js"></script>
+    <script type="text/javascript" src="js/core/focus.js"></script>
+    <script type="text/javascript" src="js/core/remote.js"></script>
+    <script type="text/javascript" src="js/core/router.js"></script>
+    <script type="text/javascript" src="js/data/catalog.js"></script>
+    <script type="text/javascript" src="js/player/media-player.js"></script>
+    <script type="text/javascript" src="js/modules/home.js"></script>
+    <script type="text/javascript" src="js/modules/live-tv.js"></script>
+    <script type="text/javascript" src="js/modules/antenna-tv.js"></script>
+    <script type="text/javascript" src="js/modules/iptv.js"></script>
+    <script type="text/javascript" src="js/modules/radio.js"></script>
+    <script type="text/javascript" src="js/modules/epg.js"></script>
+    <script type="text/javascript" src="js/modules/youtube.js"></script>
+    <script type="text/javascript" src="js/modules/vod-browser.js"></script>
+    <script type="text/javascript" src="js/modules/updater.js"></script>
+    <script type="text/javascript" src="js/modules/settings.js"></script>
+    <script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>

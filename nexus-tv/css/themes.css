@@ -1,0 +1,163 @@
+/* NEXUS TV - Themes, Accents & Performance Profiles (Zero CSS Variables for WebKit 534.7) */
+
+/* DARK THEME (Default) */
+body.theme-dark {
+    background-color: #090d14;
+    color: #eef3fb;
+}
+body.theme-dark .app-tile,
+body.theme-dark .media-card,
+body.theme-dark .detail-card,
+body.theme-dark .settings-card,
+body.theme-dark .panel-box,
+body.theme-dark .channel-row,
+body.theme-dark .epg-slot-card,
+body.theme-dark .yt-video-card,
+body.theme-dark .hero-main-card,
+body.theme-dark .hero-side-card,
+body.theme-dark .recent-mini-card {
+    background-color: #121926;
+    border-color: #223047;
+    color: #eef3fb;
+}
+
+/* LIGHT THEME */
+body.theme-light {
+    background-color: #edf2f8;
+    color: #0f172a;
+}
+body.theme-light #nexus-topbar {
+    border-bottom-color: #cbd5e1;
+}
+body.theme-light .clock-date,
+body.theme-light .screen-subtitle,
+body.theme-light .muted-text,
+body.theme-light .tile-sub,
+body.theme-light .card-sub {
+    color: #475569;
+}
+body.theme-light .top-pill,
+body.theme-light .tv-btn,
+body.theme-light .tab-pill,
+body.theme-light .quick-chip {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+body.theme-light .app-tile,
+body.theme-light .media-card,
+body.theme-light .detail-card,
+body.theme-light .settings-card,
+body.theme-light .panel-box,
+body.theme-light .channel-row,
+body.theme-light .epg-slot-card,
+body.theme-light .yt-video-card,
+body.theme-light .hero-main-card,
+body.theme-light .hero-side-card,
+body.theme-light .recent-mini-card {
+    background-color: #ffffff;
+    border-color: #cbd5e1;
+    color: #0f172a;
+}
+body.theme-light .tv-input,
+body.theme-light .tv-textarea {
+    background-color: #ffffff;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+/* ACCENT COLORS (High-Visibility 10-Foot Focus Frame + Active Pills) */
+body.accent-cyan .brand-mark,
+body.accent-cyan .tv-btn-primary,
+body.accent-cyan .active-tab,
+body.accent-cyan .epg-progress-fill {
+    background-color: #06b6d4;
+    color: #041016;
+    border-color: #22d3ee;
+}
+body.accent-cyan .is-focused {
+    border-color: #22d3ee !important;
+    outline: 3px solid #22d3ee;
+}
+
+body.accent-amber .brand-mark,
+body.accent-amber .tv-btn-primary,
+body.accent-amber .active-tab,
+body.accent-amber .epg-progress-fill {
+    background-color: #f59e0b;
+    color: #140c02;
+    border-color: #fbbf24;
+}
+body.accent-amber .is-focused {
+    border-color: #fbbf24 !important;
+    outline: 3px solid #fbbf24;
+}
+
+body.accent-emerald .brand-mark,
+body.accent-emerald .tv-btn-primary,
+body.accent-emerald .active-tab,
+body.accent-emerald .epg-progress-fill {
+    background-color: #10b981;
+    color: #03140e;
+    border-color: #34d399;
+}
+body.accent-emerald .is-focused {
+    border-color: #34d399 !important;
+    outline: 3px solid #34d399;
+}
+
+body.accent-rose .brand-mark,
+body.accent-rose .tv-btn-primary,
+body.accent-rose .active-tab,
+body.accent-rose .epg-progress-fill {
+    background-color: #f43f5e;
+    color: #ffffff;
+    border-color: #fb7185;
+}
+body.accent-rose .is-focused {
+    border-color: #fb7185 !important;
+    outline: 3px solid #fb7185;
+}
+
+body.accent-violet .brand-mark,
+body.accent-violet .tv-btn-primary,
+body.accent-violet .active-tab,
+body.accent-violet .epg-progress-fill {
+    background-color: #8b5cf6;
+    color: #ffffff;
+    border-color: #a78bfa;
+}
+body.accent-violet .is-focused {
+    border-color: #a78bfa !important;
+    outline: 3px solid #a78bfa;
+}
+
+/* CARD SIZES */
+body.card-compact .app-tile-wrap { width: 16.66%; }
+body.card-normal .app-tile-wrap { width: 20%; }
+body.card-large .app-tile-wrap { width: 25%; }
+
+/* PERFORMANCE PROFILES (Standard vs Low vs Ultra Low) */
+body.perf-standard [data-focusable="true"] {
+    -webkit-transition: border-color 0.11s linear, background-color 0.11s linear;
+    transition: border-color 0.11s linear, background-color 0.11s linear;
+}
+
+body.perf-low *,
+body.perf-ultra *,
+body.no-animations * {
+    -webkit-transition: none !important;
+    transition: none !important;
+    -webkit-transform: none !important;
+    transform: none !important;
+}
+
+/* Ultra Low Performance Mode strips all decorative thumbnails & secondary subtitles */
+body.perf-ultra .lazy-thumb {
+    display: none !important;
+}
+body.perf-ultra .app-tile,
+body.perf-ultra .media-card,
+body.perf-ultra .yt-video-card {
+    border-radius: 0 !important;
+}

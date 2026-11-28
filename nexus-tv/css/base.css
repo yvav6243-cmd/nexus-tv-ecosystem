@@ -1,0 +1,208 @@
+/*
+ * NEXUS TV - Base Layout & Reset (Samsung Orsay Maple WebKit 534.7 Compatible)
+ * STRICT RULES:
+ * - NO CSS Custom Properties var(--...)
+ * - NO CSS Grid / modern Flexbox
+ * - NO backdrop-filter / filter: blur / multi-layered box-shadows
+ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+input, textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.38;
+    background-color: #090d14;
+    color: #eef3fb;
+}
+
+/* Responsive 1920x1080 <-> 1280x720 <-> 960x540 Adaptation */
+@media screen and (min-width: 1650px) {
+    html { font-size: 22px; }
+}
+@media screen and (max-width: 1024px) {
+    html { font-size: 13px; }
+}
+
+body.font-large { font-size: 1.12rem; }
+body.font-xlarge { font-size: 1.24rem; }
+
+body.scale-compact #nexus-shell { padding: 10px 18px; }
+body.scale-large #nexus-shell { padding: 20px 34px; }
+
+/* Hardware Video Plane Transparency Mode when Fullscreen Player is Open */
+body.video-passthrough,
+body.video-passthrough #nexus-shell {
+    background-color: transparent !important;
+}
+body.video-passthrough #nexus-topbar,
+body.video-passthrough #nexus-stage,
+body.video-passthrough #nexus-sim-remote {
+    visibility: hidden;
+}
+
+.orsay-plugins-hidden {
+    position: absolute;
+    left: -10px;
+    top: -10px;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+#nexus-html5-video {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    z-index: 5;
+    display: none;
+}
+
+#nexus-shell {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    padding: 14px 26px;
+}
+
+/* Top Status Bar using classical table layout for rock-solid WebKit 534 alignment */
+#nexus-topbar {
+    display: table;
+    width: 100%;
+    height: 52px;
+    border-bottom: 1px solid #1d2738;
+    margin-bottom: 12px;
+}
+
+.topbar-left,
+.topbar-right {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.topbar-right {
+    text-align: right;
+}
+
+.brand-logo {
+    display: inline-block;
+    font-size: 1.45rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    vertical-align: middle;
+}
+
+.brand-mark {
+    display: inline-block;
+    padding: 2px 8px;
+    margin-right: 6px;
+    border-radius: 4px;
+    background-color: #00bcd4;
+    color: #05080d;
+    font-weight: bold;
+}
+
+.top-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    margin-left: 8px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    background-color: #141d2b;
+    border: 1px solid #26344b;
+    vertical-align: middle;
+}
+
+.net-online { color: #4ade80; }
+.net-offline { color: #f87171; }
+
+.clock-time {
+    display: inline-block;
+    margin-left: 14px;
+    font-size: 1.25rem;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+.clock-date {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 0.85rem;
+    color: #93a4bf;
+    vertical-align: middle;
+}
+
+#nexus-stage {
+    position: relative;
+    width: 100%;
+    height: calc(100% - 68px);
+    overflow: hidden;
+}
+
+.screen-wrap {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.home-scroll {
+    overflow-y: auto;
+    padding-bottom: 48px;
+}
+
+.scroll-pane {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.full-pane {
+    height: calc(100% - 118px);
+    padding-bottom: 36px;
+}
+
+/* Clear Float Helper */
+.split-columns:after,
+.apps-grid:after,
+.cards-grid:after,
+.recent-strip:after,
+.hero-strip:after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.split-columns {
+    width: 100%;
+    height: calc(100% - 118px);
+}
+
+.col-left {
+    float: left;
+    width: 42%;
+    height: 100%;
+    padding-right: 14px;
+}
+
+.col-right {
+    float: right;
+    width: 58%;
+    height: 100%;
+    padding-left: 10px;
+}
